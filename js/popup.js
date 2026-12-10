@@ -261,10 +261,21 @@ document.addEventListener("keydown", (e) => {
       });
     }
   }
+
   // "=" is the unshifted "+" key; Chrome's own zoom uses Ctrl/Cmd, so plain
   // presses are free for us to take.
-  if (e.key === "+" || e.key === "=") changeFontSize(FONT_SIZE_STEP);
-  if (e.key === "-" || e.key === "_") changeFontSize(-FONT_SIZE_STEP);
+  const isZoomInKeys = e.key === "+" || e.key === "=";
+  if (isZoomInKeys) {
+    e.preventDefault();
+    changeFontSize(FONT_SIZE_STEP);
+    return
+  }
+
+  const isZoomOutKeys = e.key === "-" || e.key === "_";
+  if (isZoomOutKeys) {
+    e.preventDefault();
+    changeFontSize(-FONT_SIZE_STEP);
+  }
 });
 
 async function init() {
